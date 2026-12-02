@@ -42,8 +42,8 @@ macro(setup_conan HOST_PROFILE BUILD_PROFILE)
     endif()
 
     set(CMAKE_PROJECT_TOP_LEVEL_INCLUDES ${CMAKE_CONAN_PATH})
-    set(CONAN_HOST_PROFILE "${HOST_PROFILE}")
-    set(CONAN_BUILD_PROFILE "${BUILD_PROFILE}")
+   # set(CONAN_HOST_PROFILE "${HOST_PROFILE}")
+   # set(CONAN_BUILD_PROFILE "${BUILD_PROFILE}")
 endmacro()
 
 macro(create_ide_folders SOURCE_FILES)
