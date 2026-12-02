@@ -6,9 +6,9 @@ using namespace LifeExe;
 
 Engine::Engine()
 {
-    //std::cout << "Initializing Life Exe Engine, version: " << version() << std::endl;
+    // std::cout << "Initializing Life Exe Engine, version: " << version() << std::endl;
 
-    Log::getInstance().log(LifeExe::LogVerbosity::Display, //
+    Log::getInstance().log(LifeExe::LogVerbosity::Display,  //
         std::format("Initializing Life Exe Engine, version : {}", version()));
 
     Log::getInstance().log(LifeExe::LogVerbosity::Error, std::format("Error example", version()));

@@ -10,11 +10,11 @@ namespace
 {
 const std::unordered_map<LogVerbosity, spdlog::level::level_enum> c_verbosityMap =  //
     {
-        {LogVerbosity::NoLogging, spdlog::level::off},  //
-        {LogVerbosity::Display, spdlog::level::info},   //
-        {LogVerbosity::Warning, spdlog::level::warn},   //
-        {LogVerbosity::Error, spdlog::level::err},   //
-        {LogVerbosity::Fatal, spdlog::level::critical},      //
+        {LogVerbosity::NoLogging, spdlog::level::off},   //
+        {LogVerbosity::Display, spdlog::level::info},    //
+        {LogVerbosity::Warning, spdlog::level::warn},    //
+        {LogVerbosity::Error, spdlog::level::err},       //
+        {LogVerbosity::Fatal, spdlog::level::critical},  //
 };
 }
 
@@ -23,7 +23,7 @@ const std::unordered_map<LogVerbosity, spdlog::level::level_enum> c_verbosityMap
 class Log::Impl
 {
 public:
-    Impl() 
+    Impl()
     {
         const auto consoleSink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
         m_consoleLogger = std::make_unique<spdlog::logger>("console", consoleSink);
@@ -43,14 +43,12 @@ private:
     std::unique_ptr<spdlog::logger> m_consoleLogger;
 };
 
-// interface 
+// interface
 
 Log::Log() : m_pImpl(std::make_unique<Impl>()) {}
 Log::~Log() = default;
 
-void Log::log(LogVerbosity verbosity, const std::string& message) const 
+void Log::log(LogVerbosity verbosity, const std::string& message) const
 {
     m_pImpl->log(verbosity, message);
 }
-
-
